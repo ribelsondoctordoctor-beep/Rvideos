@@ -33,6 +33,11 @@ PADROES = {
     "WAN_LARGURA": "480",
     "WAN_ALTURA": "832",
     "WAN_MAX_FRAMES": "97",
+    "FLUX_STEPS": "4",
+    "FLUX_CFG": "1.0",
+    "WAN_STEPS": "10",
+    "WAN_CFG": "5.0",
+    "ACE_STEPS": "30",
     "COMFYUI_WS": "1",
     "COMFYUI_TIMEOUT": "900",
 }
@@ -74,6 +79,17 @@ def config_geracao(cfg: dict[str, str]) -> dict[str, int]:
         "wan_largura": int(cfg.get("WAN_LARGURA", PADROES["WAN_LARGURA"])),
         "wan_altura": int(cfg.get("WAN_ALTURA", PADROES["WAN_ALTURA"])),
         "wan_max_frames": int(cfg.get("WAN_MAX_FRAMES", PADROES["WAN_MAX_FRAMES"])),
+    }
+
+
+def config_modelos(cfg: dict[str, str]) -> dict[str, float]:
+    """Passos e CFG de cada modelo (T4 pede valores baixos)."""
+    return {
+        "flux_steps": int(cfg.get("FLUX_STEPS", PADROES["FLUX_STEPS"])),
+        "flux_cfg": float(cfg.get("FLUX_CFG", PADROES["FLUX_CFG"])),
+        "wan_steps": int(cfg.get("WAN_STEPS", PADROES["WAN_STEPS"])),
+        "wan_cfg": float(cfg.get("WAN_CFG", PADROES["WAN_CFG"])),
+        "ace_steps": int(cfg.get("ACE_STEPS", PADROES["ACE_STEPS"])),
     }
 
 

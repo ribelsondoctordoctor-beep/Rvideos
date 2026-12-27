@@ -101,6 +101,13 @@ CATALOGO = {
         },
         ["CONDITIONING", "CONDITIONING", "LATENT"],
     ),
+    "Wan22ImageToVideoLatent": _no(
+        {"vae": ["VAE"], "width": ["INT", {"default": 1280, "min": 32, "max": 16384, "step": 32}],
+         "height": ["INT", {"default": 704, "min": 32, "max": 16384, "step": 32}],
+         "length": ["INT", {"default": 49, "min": 1, "max": 16384, "step": 4}],
+         "batch_size": ["INT", {"default": 1}], "start_image": ["IMAGE"]},
+        ["LATENT"],
+    ),
     "CreateVideo": _no({"images": ["IMAGE"], "fps": ["FLOAT", {"default": 24.0}], "audio": ["AUDIO"]}, ["VIDEO"]),
     "SaveVideo": _no(
         {"video": ["IMAGE"], "filename_prefix": ["STRING"], "format": [["mp4", "webm"]], "codec": [["h264", "vp9"]]},

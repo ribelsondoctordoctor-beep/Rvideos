@@ -57,13 +57,20 @@ python3 estudio_ia/producao_completa.py --modo realista --sem-ia --limite 2
 
 ## Servidor Colab (ComfyUI 0.50, Tesla T4 14.6 GB) - medido de verdade
 
-- `SaveVideo` recebe **VIDEO**, não IMAGE. O grafo correto é
-  `VAEDecode -> CreateVideo(images, fps) -> SaveVideo(video, format="mp4", codec="h264")`.
-- VAE do Wan 2.2 neste servidor: `wan2.2_vae.safetensors` (não existe `wan_2.1_vae`).
-- Pedindo 480x832 o vídeo sai em **960x1664** (o decoder do VAE dobra a resolução).
-- Tempos medidos: flux schnell 720x1280 / 4 steps = ~100 s por imagem;
-  Wan 2.2 5B 33 frames / 8 steps = ~450 s. Logo, `WAN_MAX_FRAMES` baixo (49) +
-  boomerang/loop no ffmpeg é o que torna a produção viável na T4.
-- O link do Cloudflare Tunnel é efêmero: quando cai, `/system_stats` responde 530.
-  Basta trocar `COMFYUI_URL` no `.env`.
-- `/object_info` desse servidor tem ~3 MB e leva ~30 s (daí o timeout de 180 s no cliente).
+- **Wan 2.2 TI2V exige `Wan22ImageToVideoLatent`**, nao `WanImageToVideo` (esse e do
+  Wan 2.1). Com o no errado o video ignora a imagem: personagem/cenario mudam e o
+  VAE devolve 2x a resolucao (480x832 saia 960x1664) em ~450 s. Com o no certo sai
+  480x832, coerente com a imagem, em **83 s** (33 frames, 10 steps).
+- Cadeia de video: `VAEDecode -> CreateVideo(images, fps) -> SaveVideo(video,
+  format="mp4", codec="h264")`. `SaveVideo` recebe VIDEO, nao IMAGE.
+- VAE do Wan 2.2 neste servidor: `wan2.2_vae.safetensors` (nao existe `wan_2.1_vae`).
+- Tempos reais (T4, modelos em cache): FLUX 720x1280 / 4 steps = 60-100 s por
+  imagem; Wan 480x832 / 10 steps = 83 s por 33 frames (~4 min por 97 frames);
+  ACE-Step 30 steps para 28 s de audio = ~4 min. Producao de 3 cenas: ~22 min.
+- Jobs longos derrubam o WebSocket do Cloudflare; o cliente cai sozinho para
+  polling em `/history` e o download continua normal.
+- O link do Cloudflare Tunnel muda a cada sessao: quando cai, `/system_stats`
+  responde 530. Basta trocar `COMFYUI_URL` no `.env`.
+- `/object_info` tem ~3 MB e leva ~30 s (daí o timeout de 180 s no cliente).
+- `DELETE /history/{id}` nao existe nessa versao; o `POST /history` com
+  `clear=true` resolve, e o cliente nao reporta mais isso como falha.

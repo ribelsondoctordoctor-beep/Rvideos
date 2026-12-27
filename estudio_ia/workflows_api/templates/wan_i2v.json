@@ -1,10 +1,7 @@
 {
   "1": {
     "class_type": "UNETLoader",
-    "inputs": {
-      "unet_name": "wan2.2_ti2v_5B_fp16.safetensors",
-      "weight_dtype": "default"
-    },
+    "inputs": { "unet_name": "wan2.2_ti2v_5B_fp16.safetensors", "weight_dtype": "default" },
     "_meta": { "title": "UNET Wan 2.2 TI2V 5B" }
   },
   "2": {
@@ -18,55 +15,43 @@
   },
   "3": {
     "class_type": "VAELoader",
-    "inputs": {
-      "vae_name": "wan2.2_vae.safetensors"
-    },
+    "inputs": { "vae_name": "wan2.2_vae.safetensors" },
     "_meta": { "title": "VAE Wan 2.2" }
   },
   "4": {
     "class_type": "LoadImage",
-    "inputs": {
-      "image": "{{IMAGEM}}"
-    },
+    "inputs": { "image": "{{IMAGEM}}" },
     "_meta": { "title": "Imagem inicial (image-to-video)" }
   },
   "5": {
     "class_type": "CLIPTextEncode",
-    "inputs": {
-      "text": "{{PROMPT}}",
-      "clip": ["2", 0]
-    },
+    "inputs": { "text": "{{PROMPT}}", "clip": ["2", 0] },
     "_meta": { "title": "Prompt positivo" }
   },
   "6": {
     "class_type": "CLIPTextEncode",
-    "inputs": {
-      "text": "{{NEGATIVO}}",
-      "clip": ["2", 0]
-    },
+    "inputs": { "text": "{{NEGATIVO}}", "clip": ["2", 0] },
     "_meta": { "title": "Prompt negativo" }
   },
   "7": {
-    "class_type": "WanImageToVideo",
+    "class_type": "Wan22ImageToVideoLatent",
     "inputs": {
-      "positive": ["5", 0],
-      "negative": ["6", 0],
       "vae": ["3", 0],
-      "start_image": ["4", 0],
       "width": "{{LARGURA}}",
       "height": "{{ALTURA}}",
       "length": "{{FRAMES}}",
-      "batch_size": 1
+      "batch_size": 1,
+      "start_image": ["4", 0]
     },
-    "_meta": { "title": "Condiciona video a partir da imagem" }
+    "_meta": { "title": "Latente TI2V a partir da imagem" }
   },
   "8": {
     "class_type": "KSampler",
     "inputs": {
       "model": ["1", 0],
-      "positive": ["7", 0],
-      "negative": ["7", 1],
-      "latent_image": ["7", 2],
+      "positive": ["5", 0],
+      "negative": ["6", 0],
+      "latent_image": ["7", 0],
       "seed": "{{SEED}}",
       "steps": "{{STEPS}}",
       "cfg": "{{CFG}}",
@@ -78,18 +63,12 @@
   },
   "9": {
     "class_type": "VAEDecode",
-    "inputs": {
-      "samples": ["8", 0],
-      "vae": ["3", 0]
-    },
+    "inputs": { "samples": ["8", 0], "vae": ["3", 0] },
     "_meta": { "title": "Decodifica frames (IMAGE)" }
   },
   "10": {
     "class_type": "CreateVideo",
-    "inputs": {
-      "images": ["9", 0],
-      "fps": "{{VIDEO_FPS}}"
-    },
+    "inputs": { "images": ["9", 0], "fps": "{{VIDEO_FPS}}" },
     "_meta": { "title": "Monta o video (IMAGE -> VIDEO)" }
   },
   "11": {

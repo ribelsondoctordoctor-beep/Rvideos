@@ -38,6 +38,7 @@ from config import (  # noqa: E402
     PASTA_TEMP,
     carregar_env,
     config_geracao,
+    config_modelos,
     config_visual,
     garantir_pastas,
 )
@@ -217,7 +218,15 @@ def imagem_placeholder(destino: Path, texto: str, largura: int, altura: int) -> 
     return destino
 
 
-def gerar_imagem(cena: Cena, cliente: ClienteComfyUI | None, preset: dict, largura: int, altura: int) -> None:
+def gerar_imagem(
+    cena: Cena,
+    cliente: ClienteComfyUI | None,
+    preset: dict,
+    largura: int,
+    altura: int,
+    passos: int = 4,
+    cfg: float = 1.0,
+) -> None:
     destino = PASTA_PERSONAGENS / f"cena_{cena.indice:02d}.png"
     if cliente is not None:
         try:
@@ -230,8 +239,8 @@ def gerar_imagem(cena: Cena, cliente: ClienteComfyUI | None, preset: dict, largu
                     "ALTURA": altura,
                     "BATCH": 1,
                     "SEED": 1000 + cena.indice,
-                    "STEPS": 4,
-                    "CFG": 1.0,
+                    "STEPS": passos,
+                    "CFG": cfg,
                     "PREFIXO": f"estudio/cena_{cena.indice:02d}",
                 },
                 destino=PASTA_PERSONAGENS,
@@ -281,6 +290,8 @@ def gerar_clipe(
     altura: int,
     fps: int,
     max_frames: int = 97,
+    passos: int = 20,
+    cfg: float = 5.0,
 ) -> None:
     destino_ia = PASTA_CLIPES / f"cena_{cena.indice:02d}_ia.mp4"
     if cliente is not None and cena.imagem is not None:
@@ -300,8 +311,8 @@ def gerar_clipe(
                     "FRAMES": quadros,
                     "VIDEO_FPS": float(video_fps),
                     "SEED": 2000 + cena.indice,
-                    "STEPS": 20,
-                    "CFG": 5.0,
+                    "STEPS": passos,
+                    "CFG": cfg,
                     "PREFIXO": f"estudio/clipe_{cena.indice:02d}",
                 },
                 destino=PASTA_CLIPES,
@@ -365,7 +376,13 @@ def trilha_sintetizada(destino: Path, segundos: float) -> Path:
     return destino
 
 
-def gerar_trilha(cliente: ClienteComfyUI | None, preset: dict, roteiro: dict, segundos: float) -> Path | None:
+def gerar_trilha(
+    cliente: ClienteComfyUI | None,
+    preset: dict,
+    roteiro: dict,
+    segundos: float,
+    passos: int = 50,
+) -> Path | None:
     if segundos <= 0:
         return None
     musica = roteiro.get("musica") or {}
@@ -381,7 +398,7 @@ def gerar_trilha(cliente: ClienteComfyUI | None, preset: dict, roteiro: dict, se
                     "FORCA_LETRA": 0.0 if letra == "[instrumental]" else 1.0,
                     "SEGUNDOS": round(min(segundos, 240.0), 2),
                     "SEED": 777,
-                    "STEPS": 50,
+                    "STEPS": passos,
                     "CFG": 5.0,
                     "PREFIXO": "estudio/trilha",
                 },
@@ -548,6 +565,7 @@ def main() -> int:
     cfg = carregar_env()
     largura, altura, fps = config_visual(cfg)
     geracao = config_geracao(cfg)
+    modelos = config_modelos(cfg)
     preset = MODOS[args.modo]
     roteiro_path = Path(args.roteiro)
     if not roteiro_path.is_absolute() and not roteiro_path.is_file():
@@ -583,11 +601,15 @@ def main() -> int:
 
     print("\n[2/5] imagens das cenas")
     for cena in cenas:
-        gerar_imagem(cena, cliente, preset, geracao["largura"], geracao["altura"])
+        gerar_imagem(cena, cliente, preset, geracao["largura"], geracao["altura"], modelos["flux_steps"], modelos["flux_cfg"])
 
     print("\n[3/5] clipes das cenas")
     for cena in cenas:
-        gerar_clipe(cena, cliente, preset, geracao["wan_largura"], geracao["wan_altura"], fps, geracao["wan_max_frames"])
+        gerar_clipe(
+            cena, cliente, preset,
+            geracao["wan_largura"], geracao["wan_altura"], fps, geracao["wan_max_frames"],
+            modelos["wan_steps"], modelos["wan_cfg"],
+        )
 
     print("\n[4/5] trilha musical")
     trilha = None if args.sem_musica else gerar_trilha(cliente, preset, roteiro, total)

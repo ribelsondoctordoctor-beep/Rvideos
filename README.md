@@ -55,8 +55,11 @@ GitHub Releases.
 ## Notas do servidor Colab (ComfyUI 0.50, Tesla T4 14.6 GB)
 
 - O link do Cloudflare Tunnel é efêmero: quando cai, `/system_stats` responde 530.
+- Wan 2.2 TI2V usa `Wan22ImageToVideoLatent` (o `WanImageToVideo` é do Wan 2.1 e
+  faz o vídeo perder a referência da imagem).
 - `SaveVideo` recebe `VIDEO`: o grafo é `VAEDecode → CreateVideo → SaveVideo`.
-- VAE do Wan 2.2: `wan2.2_vae.safetensors`; pedindo 480x832 sai 960x1664.
-- Tempos medidos: FLUX 720x1280/4 steps ≈ 100 s por imagem; Wan 2.2 ≈ 450 s por
-  33 frames. Clipes curtos são esticados com boomerang + loop no FFmpeg.
+- Tempos medidos (T4): FLUX 720x1280/4 steps = 60-100 s por imagem; Wan 480x832 a
+  10 steps = 83 s por 33 frames; produção de 3 cenas ≈ 22 min. Clipes curtos são
+  esticados com boomerang + loop no FFmpeg.
+- Jobs longos derrubam o WebSocket do Cloudflare: o cliente troca para polling.
 - Se o nó de vídeo falhar, o pipeline cai para Ken Burns e continua.
