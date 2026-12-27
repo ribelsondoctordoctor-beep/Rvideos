@@ -74,3 +74,22 @@ python3 estudio_ia/producao_completa.py --modo realista --sem-ia --limite 2
 - `/object_info` tem ~3 MB e leva ~30 s (daí o timeout de 180 s no cliente).
 - `DELETE /history/{id}` nao existe nessa versao; o `POST /history` com
   `clear=true` resolve, e o cliente nao reporta mais isso como falha.
+
+## Modo dialogo (dialogo.py) - aprendido na pratica
+
+- Cobertura por angulos: geral abre, plano de quem fala no meio, dois fecha.
+  Angulo repetido reusa imagem e clipe; o `--reaproveitar` evita regerar tudo
+  quando so um angulo precisa ser refeito.
+- edge-tts: cada mp3 trazia ~0,15 s de silencio na frente e ~0,85 s no fim;
+  aparar os dois baixou o erro de sincronia de ~230 ms para ~80 ms.
+- `-t` do FFmpeg trunca para baixo na grade de frames: cada corte perdia um
+  frame e o video adiantava. Arredondar a duracao de cada plano para cima
+  (`ceil`) resolve.
+- edge-tts derruba a conexao quando se pedem muitas falas seguidas: dublar
+  em um unico loop com retry (3 tentativas, backoff) e pausa de 0,8 s.
+- Wan com 97 frames ENGOLE a VRAM quando o servidor ja esta apertado (12 GB
+  em uso em uma T4): o job travou 35 min. Com 49 frames roda normal e o
+  boomerang cobre o resto.
+- O Colab caiu no meio da producao (HTTP 000, sessao encerrada). Como as
+  imagens, as vozes e a trilha ja estavam em disco, a montagem foi refeita
+  localmente com `--sem-ia --reaproveitar --musica-arquivo`.

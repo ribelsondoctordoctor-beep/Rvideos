@@ -52,6 +52,32 @@ São arquivos grandes e descartáveis — o GitHub bloqueia arquivos acima de 10
 recomenda repositórios abaixo de 1 GB. Para versionar mídia, use Git LFS ou
 GitHub Releases.
 
+## Modo diálogo (casal, duas vozes)
+
+`dialogo.py` monta uma cena falada: cada fala recebe a voz do seu personagem,
+a câmera corta no instante em que a fala começa e a legenda mostra o nome de
+quem fala. O roteiro fica em `dialogo.json`:
+
+```bash
+python3 estudio_ia/dialogo.py --roteiro estudio_ia/dialogo.json
+python3 estudio_ia/dialogo.py --roteiro dialogo.json --sem-ia          # só Ken Burns
+python3 estudio_ia/dialogo.py --roteiro dialogo.json --reaproveitar     # reusa imagens/clipes
+python3 estudio_ia/dialogo.py --roteiro dialogo.json --musica-arquivo musicas/trilha.flac
+```
+
+Como funciona:
+
+- **1 plano geral** abre, **1 plano por personagem** cobre as falas (agrupadas
+  quando o mesmo personagem fala em sequência) e **1 plano dois** fecha.
+- Ângulos repetidos **reusam a mesma imagem e o mesmo clipe** (continuidade de
+  figurino) e variam pelo ponto de entrada — o custo é 1 imagem + 1 clipe por
+  ângulo, não por fala.
+- O TTS entrega ~0,15 s de silêncio na frente e ~0,85 s no fim; o script apara
+  os dois para a voz entrar junto com o corte.
+- Cada plano é arredondado para a grade de frames (30 fps), senão o vídeo
+  adianta em relação ao áudio a cada corte.
+- Não há lip-sync local: a sincronia vem do corte, da legenda e do áudio.
+
 ## Notas do servidor Colab (ComfyUI 0.50, Tesla T4 14.6 GB)
 
 - O link do Cloudflare Tunnel é efêmero: quando cai, `/system_stats` responde 530.

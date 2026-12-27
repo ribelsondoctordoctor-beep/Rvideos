@@ -1,0 +1,38 @@
+{
+  "titulo": "O mesmo céu",
+  "preset": "realista",
+  "musica": {
+    "tags": "cinematic ambient score, piano intimista, cordas suaves, emocional, sem vocais, 70 bpm",
+    "letra": "[instrumental]"
+  },
+  "personagens": {
+    "ela": {
+      "nome": "Ana",
+      "voz": "pt-BR-FranciscaNeural",
+      "visual": "mulher brasileira de 32 anos, cabelo cacheado castanho escuro, casaco bege, expressão contida e olhos marejados"
+    },
+    "ele": {
+      "nome": "Rafa",
+      "voz": "pt-BR-AntonioNeural",
+      "visual": "homem brasileiro de 34 anos, barba curta, camisa social azul-marinho, olhar cansado e gentil"
+    }
+  },
+  "planos": {
+    "geral": "plano geral aberto de uma cobertura de prédio à noite, Ana e Rafa de pé e distantes um do outro, cidade iluminada ao fundo, céu azul profundo com a última luz do dia no horizonte, plantas e dois copos sobre a mureta",
+    "ela": "plano médio de Ana de frente para Rafa, que aparece desfocado em primeiro plano, luz suave azulada no rosto dela, cobertura à noite ao fundo",
+    "ele": "plano médio de Rafa de frente para Ana, que aparece desfocada em primeiro plano, contraluz dourada de fim de tarde, cobertura à noite ao fundo",
+    "dois": "plano americano dos dois já próximos, ombro a ombro olhando a cidade, luz azul suave, atmosfera intimista e silenciosa"
+  },
+  "falas": [
+    { "quem": "ela", "texto": "Eu não vim aqui pra discutir." },
+    { "quem": "ele", "texto": "Então por que você veio?" },
+    { "quem": "ela", "texto": "Porque em casa o silêncio ficou maior que a gente." },
+    { "quem": "ele", "texto": "Eu guardei a sua xícara. A azul." },
+    { "quem": "ela", "texto": "Você guardou." },
+    { "quem": "ele", "texto": "Guardei tudo, Ana. Até o que eu não sabia que doía." },
+    { "quem": "ela", "texto": "E se eu disser que também guardei?" },
+    { "quem": "ele", "texto": "Aí eu paro de fingir que estou bem." },
+    { "quem": "ela", "texto": "Fica. Só até o sol nascer." },
+    { "quem": "ele", "texto": "Eu fico até você querer ir." }
+  ]
+}
