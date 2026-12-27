@@ -1,0 +1,42 @@
+{
+  "titulo": "Lumi, a Estrelinha que Perdeu o Brilho",
+  "modo_sugerido": "infantil",
+  "voz": null,
+  "personagens": [
+    {
+      "nome": "Lumi",
+      "descricao": "estrelinha amarela redonda com olhos grandes, bochechas rosadas e um sorriso curioso"
+    },
+    {
+      "nome": "Vovó Lua",
+      "descricao": "lua crescente prateada com óculos redondos e um xale azul"
+    }
+  ],
+  "musica": {
+    "tags": "trilha infantil suave, caixinha de música, xilofone, ukulele, cordas leves, instrumental",
+    "letra": "[instrumental]"
+  },
+  "cenas": [
+    {
+      "id": 1,
+      "narracao": "Era uma vez uma estrelinha chamada Lumi. Ela morava bem no alto do céu, e adorava acender a noite para as crianças.",
+      "prompt_imagem": "uma pequena estrela amarela sorridente flutuando sobre um vilarejo à noite, céu azul profundo cheio de estrelas, casinhas com janelas acesas, estilo 3d infantil",
+      "prompt_video": "a estrelinha flutua devagar sobre o vilarejo, brilhando",
+      "legenda": "Era uma vez uma estrelinha chamada Lumi."
+    },
+    {
+      "id": 2,
+      "narracao": "Uma noite, Lumi espirrou tão forte que o seu brilho se apagou. Ela ficou cinzinha, sem saber como voltar a brilhar.",
+      "prompt_imagem": "a mesma estrela amarela agora cinza e triste, soltando um espirro com nuvenzinhas, céu noturno, estilo 3d infantil",
+      "prompt_video": "a estrela espirra e perde o brilho, ficando cinza",
+      "legenda": "Uma noite, Lumi espirrou e o brilho se apagou."
+    },
+    {
+      "id": 3,
+      "narracao": "A Vovó Lua explicou: o brilho volta quando a gente divide a luz com alguém. Lumi iluminou um pirilampo perdido, e o seu brilho voltou maior do que antes.",
+      "prompt_imagem": "lua crescente prateada com óculos conversando com a estrelinha cinza, um pequeno pirilampo ao lado, céu estrelado, estilo 3d infantil",
+      "prompt_video": "a estrela acende de novo com um brilho dourado e abraça o pirilampo",
+      "legenda": "O brilho volta quando a gente divide a luz."
+    }
+  ]
+}

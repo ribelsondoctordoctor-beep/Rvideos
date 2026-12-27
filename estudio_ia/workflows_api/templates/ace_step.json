@@ -1,0 +1,66 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "ace_step_v1_3.5b.safetensors"
+    },
+    "_meta": { "title": "Carrega ACE-Step 3.5B" }
+  },
+  "2": {
+    "class_type": "TextEncodeAceStepAudio",
+    "inputs": {
+      "clip": ["1", 1],
+      "tags": "{{TAGS}}",
+      "lyrics": "{{LETRA}}",
+      "lyrics_strength": "{{FORCA_LETRA}}"
+    },
+    "_meta": { "title": "Descricao da trilha + letra" }
+  },
+  "3": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": ["2", 0]
+    },
+    "_meta": { "title": "Negativo zerado" }
+  },
+  "4": {
+    "class_type": "EmptyAceStepLatentAudio",
+    "inputs": {
+      "seconds": "{{SEGUNDOS}}",
+      "batch_size": 1
+    },
+    "_meta": { "title": "Duracao do audio" }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["1", 0],
+      "positive": ["2", 0],
+      "negative": ["3", 0],
+      "latent_image": ["4", 0],
+      "seed": "{{SEED}}",
+      "steps": "{{STEPS}}",
+      "cfg": "{{CFG}}",
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": { "title": "Amostragem do audio" }
+  },
+  "6": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": ["5", 0],
+      "vae": ["1", 2]
+    },
+    "_meta": { "title": "Decodifica audio" }
+  },
+  "7": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "audio": ["6", 0],
+      "filename_prefix": "{{PREFIXO}}"
+    },
+    "_meta": { "title": "Salva a trilha" }
+  }
+}

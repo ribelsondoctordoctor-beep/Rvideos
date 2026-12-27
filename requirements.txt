@@ -1,0 +1,9 @@
+# Estudio IA - dependencias Python
+# Instale com: pip install -r requirements.txt
+requests>=2.31
+websocket-client>=1.7
+edge-tts>=6.1
+moviepy>=2.0
+
+# Requer ffmpeg no sistema:
+#   sudo apt-get update && sudo apt-get install -y ffmpeg

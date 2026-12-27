@@ -1,0 +1,15 @@
+# Ambiente
+estudio_ia/.env
+
+# Midias geradas
+estudio_ia/personagens/*
+estudio_ia/clipes/*
+estudio_ia/musicas/*
+estudio_ia/audio_narracao/*
+estudio_ia/final/*
+estudio_ia/temp/*
+!estudio_ia/**/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
